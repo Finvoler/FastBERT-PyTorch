@@ -1,0 +1,16 @@
+{
+  "include": ["src/**", "scripts/**", "tests/**", "examples/**"],
+  "exclude": ["**/__pycache__", "**/.git", "build/**", "submodule/**/build/**"],
+  "extraPaths": ["/home/stutorche/pytorch", "./stubs"],
+  "stubPath": "./stubs",
+  "pythonVersion": "3.10",
+  "typeCheckingMode": "standard",
+  "reportMissingImports": "warning",
+  "reportMissingTypeStubs": "warning",
+  "reportUnknownVariableType": "warning",
+  "reportUnknownMemberType": "warning",
+  "reportUnknownArgumentType": "warning",
+  "strictListInference": true,
+  "strictDictionaryInference": true,
+  "strictSetInference": true
+}

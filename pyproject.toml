@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fastbert-pytorch"
+version = "0.1.0"
+description = "A100-oriented BERT FFN optimization with custom CUDA kernels for PyTorch"
+requires-python = ">=3.8"
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.0.0",
+    "numpy>=1.21,<2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Finvoler/FastBERT-PyTorch"
+Repository = "https://github.com/Finvoler/FastBERT-PyTorch.git"
+
+# 环境依赖 (通过 conda 安装)
+# - cudnn==8.9.2.26 (conda install cudnn=8.9.2.26 -c conda-forge)
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.8",
+    "pyright>=1.1",
+    "pytest",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+# --- Mypy 配置 ---
+[tool.mypy]
+python_version = "3.10"
+# 基础设置
+ignore_errors = false
+warn_return_any = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unreachable = true
+# 类型检查
+check_untyped_defs = true
+no_implicit_optional = true
+# 渐进式类型检查（暂不强制要求所有代码有类型注解）
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+disallow_untyped_decorators = false
+
+[[tool.mypy.overrides]]
+module = "torch.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "numpy.*"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "transformers.*"
+ignore_missing_imports = true
